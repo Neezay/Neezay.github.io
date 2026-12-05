@@ -278,18 +278,30 @@ body.zoom-open{overflow:hidden}
 </style></head><body><a class="skip" href="#main">Aller au contenu</a><div class="bg-grid" aria-hidden="true"></div><header class="top"><div class="wrap bar"><a class="logo" href="index.html"><img class="logo-mark" src="david-martinez.png" alt="David Martinez" title="Portrait officiel de David Martinez — Cyberpunk: Edgerunners"><span>zyad.hend</span></a><nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="presentation.html">Présentation</a><a href="entreprise.html">Entreprise</a><a href="competences.html">Compétences</a><a href="epreuves.html">Épreuves</a><a href="projets.html">Projets</a><a href="veille.html" aria-current="page">Veille</a><a href="certifications.html">Certifications</a><a href="cv.html">CV</a><a href="contact.html">Contact</a></nav></div></header><main class="wrap" id="main" tabindex="-1"><div class="page-heading"><p class="kicker">// ZYAD HEND · PORTFOLIO BTS SIO SISR</p><h1>Veille cybersécurité</h1></div><section id="veille">
     <span class="num">// 07</span>
     <h2>Rançongiciels et cybersécurité</h2>
-    <p>Ma veille portera sur les rançongiciels et les moyens de prévenir, détecter et traiter ce type d’incident.</p>
+    <p>Ma veille technologique porte principalement sur les rançongiciels : leur fonctionnement, les modes d’intrusion, les impacts sur les organisations et les moyens de limiter les dégâts. Je m’intéresse aussi à la protection des sauvegardes, aux mises à jour de sécurité et à la réponse aux incidents.</p>
+    <article class="card" style="margin:1rem 0 1.5rem">
+      <h3>État de la menace en France</h3>
+      <p>Dans son <em>Panorama de la cybermenace 2025</em>, l’ANSSI indique que 128 compromissions par rançongiciel lui ont été signalées en 2025. Les établissements scolaires ont été particulièrement touchés ; des collectivités territoriales figurent également parmi les victimes. Ces chiffres décrivent les incidents connus de l’ANSSI et ne représentent pas nécessairement toutes les attaques survenues en France.</p>
+      <p>Les attaques peuvent combiner le chiffrement des fichiers et le vol de données : les criminels menacent alors de publier les informations dérobées si la rançon n’est pas payée. Ce procédé est appelé « double extorsion ». Le modèle RaaS (« ransomware-as-a-service ») permet à des affiliés d’utiliser un rançongiciel fourni par des opérateurs, en échange d’une part des gains.</p>
+      <div class="tags">Source : ANSSI · Panorama de la cybermenace 2025</div>
+    </article>
     <div class="grid">
-      <article class="card"><h3>Rançongiciels</h3><p>Comprendre leur fonctionnement, leurs impacts et les évolutions observées.</p><div class="tags">Sujet principal</div></article>
-      <article class="card"><h3>Points d’entrée</h3><p>Suivre les méthodes utilisées pour compromettre les postes et les serveurs.</p><div class="tags">Phishing · vulnérabilités · identifiants</div></article>
-      <article class="card"><h3>Prévention</h3><p>Repérer les mesures qui réduisent les risques pour les systèmes et le réseau.</p><div class="tags">Mises à jour · MFA · segmentation</div></article>
-      <article class="card"><h3>Sauvegarde et réponse</h3><p>Suivre les pratiques de restauration et de gestion après incident.</p><div class="tags">Sauvegardes · continuité · réponse à incident</div></article>
+      <article class="card"><h3>Comment l’attaque arrive</h3><p>Une pièce jointe ou un lien piégé, un logiciel non corrigé, un mot de passe compromis ou un service accessible depuis Internet peuvent servir de point d’entrée. L’attaquant peut ensuite chercher à obtenir des droits élevés et à atteindre les sauvegardes avant de chiffrer les données.</p><div class="tags">Hameçonnage · failles · identifiants · services exposés</div></article>
+      <article class="card"><h3>Prévenir et limiter la propagation</h3><p>Appliquer rapidement les correctifs, maintenir l’antivirus et le pare-feu, limiter les droits administrateur, activer l’authentification multifacteur et segmenter le réseau réduit les possibilités d’intrusion et de propagation.</p><div class="tags">Correctifs · MFA · moindre privilège · segmentation</div></article>
+      <article class="card"><h3>Protéger les sauvegardes</h3><p>Prévoir plusieurs copies, dont une copie déconnectée ou hors ligne, et tester régulièrement leur restauration. Une sauvegarde qui reste accessible depuis le réseau compromis risque elle aussi d’être chiffrée ou supprimée.</p><div class="tags">Copies séparées · hors ligne · tests de restauration</div></article>
+      <article class="card"><h3>Réagir à un incident</h3><p>Isoler les équipements touchés et prévenir immédiatement l’équipe informatique ou le responsable de sécurité. Conserver les preuves et les journaux ; éviter de payer la rançon ou de réinstaller les systèmes avant les consignes des responsables de l’incident. Les mesures sur les serveurs et équipements critiques doivent être coordonnées pour ne pas aggraver l’interruption.</p><div class="tags">Isolement · alerte · préservation des preuves · reprise</div></article>
     </div>
-    <h3 style="margin-top:2rem">Outils et méthode</h3>
+    <article class="card" style="margin-top:1.5rem">
+      <h3>Aspects juridiques</h3>
+      <p>Une attaque peut aussi entraîner une fuite de données personnelles. L’organisation doit évaluer le risque pour les personnes concernées et, lorsque la violation présente un risque, la notifier à la CNIL dans les meilleurs délais et si possible sous 72 heures après en avoir pris connaissance. La décision et les démarches relèvent du responsable de traitement et de l’organisation.</p>
+      <div class="tags">RGPD · violation de données · CNIL</div>
+    </article>
+    <h3 style="margin-top:2rem">Sources et méthode de veille</h3>
     <ul>
-      <li><strong>Sources :</strong> <span class="todo">à compléter</span></li>
-      <li><strong>Outils :</strong> <span class="todo">à compléter</span></li>
-      <li><strong>Fréquence :</strong> <span class="todo">à compléter</span></li>
+      <li><strong>Sources officielles :</strong> <a href="https://www.cert.ssi.gouv.fr/uploads/CERTFR-2026-CTI-002.pdf">Panorama de la cybermenace 2025 de l’ANSSI</a>, <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/rancongiciel-ransomware-particuliers">fiche rançongiciel de Cybermalveillance.gouv.fr</a>, <a href="https://messervices.cyber.gouv.fr/documents-guides/anssi-guide-attaques_par_rancongiciels_tous_concernes-v1.0.pdf">guide ANSSI contre les rançongiciels</a> et <a href="https://www.cnil.fr/fr/cybersecurite/multiplication-des-attaques-par-rancongiciel-comment-limiter-les-risques">recommandations de la CNIL</a>.</li>
+      <li><strong>Méthode :</strong> consulter les publications et alertes de ces organismes, relever la date, la menace, les systèmes concernés, les recommandations et les impacts possibles pour une entreprise ou une collectivité.</li>
+      <li><strong>Organisation :</strong> mettre à jour cette page une fois par mois et à la publication d’une alerte importante ; garder les liens et la date de consultation avec chaque note.</li>
+      <li><strong>Objectif :</strong> transformer les informations suivies en gestes utiles pour un technicien SISR : appliquer les correctifs, contrôler les sauvegardes et savoir qui alerter en cas d’incident.</li>
     </ul>
   </section></main><footer><div class="wrap foot"><span>© 2026 Zyad Hend — BTS SIO SISR</span><a href="index.html">Retour à l’accueil ↑</a></div></footer><script>
 (function(){
