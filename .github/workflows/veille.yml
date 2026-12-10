@@ -1,0 +1,185 @@
+name: Veille CERT-FR et publication du portfolio
+
+on:
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - name: Preparer les fichiers publics
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='_site' ./ _site/
+      - name: Collecter les publications officielles du CERT-FR
+        shell: python
+        run: |
+          import json, re, unicodedata, html, sys
+          import xml.etree.ElementTree as ET
+          from datetime import datetime, timezone
+          from email.utils import parsedate_to_datetime
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from urllib.parse import urlparse
+          from html.parser import HTMLParser
+
+          FEEDS = [
+              'https://cert.cyber.gouv.fr/feed/',
+              'https://cert.cyber.gouv.fr/alerte/feed/',
+              'https://cert.cyber.gouv.fr/cti/feed/',
+              'https://cert.cyber.gouv.fr/actualite/feed/',
+          ]
+          ALLOWED = {'cert.cyber.gouv.fr', 'www.cert.ssi.gouv.fr', 'cert.ssi.gouv.fr'}
+          KEYWORDS = ('rancon', 'ransomware', 'sauvegarde', 'exfiltration',
+                      'vulnerabilite', 'compromission', 'hameconnage',
+                      'phishing', 'cyberattaque', 'intrusion')
+          NOW = datetime.now(timezone.utc)
+          class PlainText(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.parts = []
+              def handle_data(self, data):
+                  self.parts.append(data)
+          def plain(value):
+              parser = PlainText()
+              parser.feed(value or '')
+              return ' '.join(' '.join(parser.parts).split())
+          def normal(value):
+              return ''.join(c for c in unicodedata.normalize('NFKD', value.lower())
+                             if not unicodedata.combining(c))
+          def fetch(url):
+              request = Request(url, headers={'User-Agent': 'Portfolio-Zyad-Hend-RSS/1.0'})
+              with urlopen(request, timeout=30) as response:
+                  data = response.read(5000001)
+                  if len(data) > 5000000:
+                      raise ValueError('Document trop volumineux')
+                  return data
+          def safe_link(value):
+              parsed = urlparse(value)
+              return parsed.scheme == 'https' and parsed.hostname in ALLOWED
+          def read_date(value):
+              try:
+                  date = parsedate_to_datetime(value)
+              except (ValueError, TypeError):
+                  date = datetime.fromisoformat(value.replace('Z', '+00:00'))
+              return date.replace(tzinfo=date.tzinfo or timezone.utc).astimezone(timezone.utc)
+          archive = {}
+          previous_success = None
+          try:
+              previous = json.loads(fetch('https://neezay.github.io/data/veille.json'))
+              previous_success = previous.get('last_successful_fetch')
+              for item in previous.get('items', [])[:200]:
+                  if safe_link(item.get('url', '')):
+                      archive[item['url'].rstrip('/')] = item
+          except Exception as error:
+              print('Historique indisponible (normal pour la premiere collecte):', type(error).__name__)
+          successes = 0
+          failures = []
+          fresh_count = 0
+          for feed in FEEDS:
+              try:
+                  root = ET.fromstring(fetch(feed))
+                  if root.tag.split('}')[-1] not in ('rss', 'feed', 'RDF'):
+                      raise ValueError('Le document ne contient pas un flux RSS ou Atom')
+                  entries = root.findall('.//item')
+                  atom = {'a': 'http://www.w3.org/2005/Atom'}
+                  if not entries:
+                      entries = root.findall('a:entry', atom)
+                  for entry in entries:
+                      def field(name):
+                          node = entry.find(name)
+                          if node is None:
+                              node = entry.find('a:' + name, atom)
+                          return ''.join(node.itertext()).strip() if node is not None else ''
+                      title = plain(field('title'))[:400]
+                      description = plain(field('description') or field('summary') or field('content'))
+                      link = field('link')
+                      if not link:
+                          links = entry.findall('a:link', atom)
+                          link = next((x.get('href', '') for x in links if x.get('rel', 'alternate') == 'alternate'), '')
+                      if not title or not safe_link(link):
+                          continue
+                      matched = [word for word in KEYWORDS if word in normal(title + ' ' + description)]
+                      if not matched:
+                          continue
+                      try:
+                          published = read_date(field('pubDate') or field('published') or field('updated'))
+                      except (ValueError, TypeError, OverflowError):
+                          continue
+                      if published > NOW:
+                          continue
+                      key = link.rstrip('/')
+                      archive[key] = {'title': title, 'url': link,
+                                      'published_at': published.isoformat(),
+                                      'source': 'CERT-FR / ANSSI', 'keywords': matched}
+                      fresh_count += 1
+                  successes += 1
+              except Exception as error:
+                  failures.append(feed)
+                  print('::warning::Flux indisponible: ' + feed + ' (' + type(error).__name__ + ')')
+          if not successes and not archive:
+              raise RuntimeError('Aucune source disponible : conservation du site deja publie')
+          items = sorted(archive.values(), key=lambda item: read_date(item['published_at']), reverse=True)[:200]
+          if successes:
+              previous_success = NOW.isoformat()
+          payload = {'generated_at': NOW.isoformat(), 'last_successful_fetch': previous_success,
+                     'feeds_ok': successes, 'feeds_total': len(FEEDS), 'failed_feeds': failures,
+                     'keywords': list(KEYWORDS), 'items': items}
+          target = Path('_site/data')
+          target.mkdir(exist_ok=True)
+          (target / 'veille.json').write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding='utf-8')
+          esc = html.escape
+          if previous_success:
+              stamp = read_date(previous_success).strftime('%d/%m/%Y a %H:%M UTC')
+              rendered = '<p class="tags">Derniere collecte reussie : <time datetime="' + esc(previous_success) + '">' + stamp + '</time> · Mise a jour quotidienne</p>'
+          else:
+              rendered = '<p>La date de la derniere collecte n’est pas disponible.</p>'
+          if failures:
+              rendered += '<p>Certains flux sont temporairement indisponibles. Les publications deja collectees restent disponibles.</p>'
+          for item in items[:10]:
+              date = read_date(item['published_at'])
+              rendered += '<article class="card"><p class="tags">CERT-FR / ANSSI · <time datetime="' + esc(item['published_at']) + '">' + date.strftime('%d/%m/%Y') + '</time></p><h3><a href="' + esc(item['url'], quote=True) + '" target="_blank" rel="noopener noreferrer">' + esc(item['title']) + '</a></h3><p>Publication officielle selectionnee automatiquement. Ouvrir la source pour les details et recommandations.</p></article>'
+          if not items:
+              rendered += '<p>Aucune publication ne correspond aux mots-cles dans les flux disponibles.</p>'
+          page = Path('_site/veille.html')
+          source = page.read_text(encoding='utf-8')
+          start, end = '<!-- CERTFR:START -->', '<!-- CERTFR:END -->'
+          if source.count(start) != 1 or source.count(end) != 1:
+              raise RuntimeError('La zone des actualites est absente ou ambigue')
+          before, remaining = source.split(start)
+          _, after = remaining.split(end)
+          page.write_text(before + start + rendered + end + after, encoding='utf-8')
+          print('Publications affichees:', min(10, len(items)), '| Entrees correspondantes:', fresh_count)
+          with open(__import__('os').environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as report:
+              report.write('## Veille CERT-FR\n' + str(successes) + '/4 flux disponibles. ' + str(min(10, len(items))) + ' publications affichees.\n')
+      - name: Televerser le site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publier le portfolio
+        id: deployment
+        uses: actions/deploy-pages@v4
