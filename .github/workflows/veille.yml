@@ -42,7 +42,7 @@ jobs:
               'https://cert.cyber.gouv.fr/cti/feed/',
               'https://cert.cyber.gouv.fr/actualite/feed/',
           ]
-          ALLOWED = {'cert.cyber.gouv.fr', 'www.cert.ssi.gouv.fr', 'cert.ssi.gouv.fr'}
+          ALLOWED = {'cert.cyber.gouv.fr', 'www.cert.cyber.gouv.fr', 'www.cert.ssi.gouv.fr', 'cert.ssi.gouv.fr'}
           KEYWORDS = ('rancon', 'ransomware', 'sauvegarde', 'exfiltration',
                       'vulnerabilite', 'compromission', 'hameconnage',
                       'phishing', 'cyberattaque', 'intrusion')
@@ -98,6 +98,8 @@ jobs:
                   atom = {'a': 'http://www.w3.org/2005/Atom'}
                   if not entries:
                       entries = root.findall('a:entry', atom)
+              if not entries:
+                  raise ValueError('Flux sans publication exploitable')
                   for entry in entries:
                       def field(name):
                           node = entry.find(name)
