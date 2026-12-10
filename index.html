@@ -303,6 +303,11 @@ body.zoom-open{overflow:hidden}
 .capri-access-box{width:min(420px,100%);padding:1.5rem;border:1px solid var(--accent2);border-radius:10px;background:#10091e;box-shadow:0 0 30px rgba(255,43,214,.28),inset 0 0 22px rgba(0,240,255,.08);font-family:'JetBrains Mono',monospace}
 .capri-access-box p{margin:.4rem 0}.capri-access-command{color:var(--accent)}.capri-access-denied{margin:1rem 0!important;color:var(--accent2);font-size:1.35rem;font-weight:700;text-shadow:0 0 12px rgba(255,43,214,.65)}.capri-access-note{color:var(--muted);font-size:.85rem}.capri-access-close{margin-top:1rem;padding:.55rem .9rem;border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);font:inherit;cursor:pointer}
 
+
+/* Adaptation aux petits écrans */
+.bar,.bar nav,main,.hero>*{min-width:0}nav{max-width:100%}.grid{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}.card{overflow-wrap:anywhere}@media(max-width:640px){header.top .bar{padding:.8rem 1.25rem}nav{flex-wrap:wrap;overflow-x:visible;gap:.35rem .8rem;font-size:.8rem}header.top{position:relative}.hero .btn:hover,.hero .btn:focus-visible{transform:none;animation:none}.wrap{max-width:100%}}
+
+.mascot-card{position:relative;right:auto;bottom:auto;width:min(420px,100%);margin:0 0 2rem auto;z-index:auto}@media(max-width:640px){.mascot-card{right:auto;bottom:auto;margin:0 0 2rem;width:100%}}
 </style></head><body><a class="skip" href="#main">Aller au contenu</a><div class="bg-grid" aria-hidden="true"></div><header class="top"><div class="wrap bar"><a class="logo" href="index.html"><img class="logo-mark" src="david-martinez.png" alt="David Martinez" title="Portrait officiel de David Martinez — Cyberpunk: Edgerunners"><span>zyad.hend</span></a><nav aria-label="Navigation principale"><a href="index.html" aria-current="page">Accueil</a><a href="presentation.html">Présentation</a><a href="entreprise.html">Entreprise</a><a href="competences.html">Compétences</a><a href="epreuves.html">Épreuves</a><a href="projets.html">Projets</a><a href="veille.html">Veille</a><a href="certifications.html">Certifications</a><a href="cv.html">CV</a><a href="contact.html">Contact</a></nav></div></header><main class="wrap" id="main" tabindex="-1"><div class="hero">
     <div>
       <p class="kicker">root@portfolio:~$ whoami<span class="caret">█</span></p>
