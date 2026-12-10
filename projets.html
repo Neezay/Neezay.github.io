@@ -275,10 +275,15 @@ body.zoom-open{overflow:hidden}
 .page-heading h1 .l.clicked{animation:clickGlitch .55s steps(1,end)}
 @keyframes clickGlitch{0%{transform:none;color:var(--accent);text-shadow:none}12%{transform:translate(-4px,1px) skewX(-10deg);color:var(--accent2);text-shadow:4px 0 var(--accent),-4px 0 var(--green)}26%{transform:translate(4px,-2px) skewX(8deg);color:var(--green);text-shadow:-5px 0 var(--accent2),5px 0 var(--accent)}42%{transform:translate(-2px,0);color:var(--yellow);text-shadow:3px 0 var(--accent),-3px 0 var(--accent2)}58%{transform:translate(3px,1px) skewX(-5deg);color:var(--accent2);text-shadow:-3px 0 var(--green),3px 0 var(--accent)}76%{transform:translate(-1px,-1px);color:var(--accent);text-shadow:2px 0 var(--accent2),-2px 0 var(--green)}100%{transform:none;color:inherit;text-shadow:none}}
 }
+
+/* Adaptation aux petits écrans */
+.bar,.bar nav,main,.hero>*{min-width:0}nav{max-width:100%}.grid{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}.card{overflow-wrap:anywhere}@media(max-width:640px){header.top .bar{padding:.8rem 1.25rem}nav{flex-wrap:wrap;overflow-x:visible;gap:.35rem .8rem;font-size:.8rem}header.top{position:relative}.hero .btn:hover,.hero .btn:focus-visible{transform:none;animation:none}.wrap{max-width:100%}}
+
+#atelier-pro>.card{margin-bottom:1.25rem}article[id]{scroll-margin-top:2rem}
 </style></head><body><a class="skip" href="#main">Aller au contenu</a><div class="bg-grid" aria-hidden="true"></div><header class="top"><div class="wrap bar"><a class="logo" href="index.html"><img class="logo-mark" src="david-martinez.png" alt="David Martinez" title="Portrait officiel de David Martinez — Cyberpunk: Edgerunners"><span>zyad.hend</span></a><nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="presentation.html">Présentation</a><a href="entreprise.html">Entreprise</a><a href="competences.html">Compétences</a><a href="epreuves.html">Épreuves</a><a href="projets.html" aria-current="page">Projets</a><a href="veille.html">Veille</a><a href="certifications.html">Certifications</a><a href="cv.html">CV</a><a href="contact.html">Contact</a></nav></div></header><main class="wrap" id="main" tabindex="-1"><div class="page-heading"><p class="kicker">// ZYAD HEND · PORTFOLIO BTS SIO SISR</p><h1>Atelier professionnel</h1></div><section id="atelier-pro">
     <span class="num">// 06</span>
     <h2>Projets</h2>
-    <article class="card">
+    <article class="card" id="reamenagement">
       <h3>Réaménagement informatique du premier étage</h3>
       <p>Après un incendie, tout le premier étage du centre administratif a dû être réaménagé. J’ai participé à la remise en place de plus de dix postes de travail, avec les imprimantes et le réseau.</p>
       <p><strong>Mes missions :</strong></p>
@@ -286,17 +291,17 @@ body.zoom-open{overflow:hidden}
         <li>Déployer les postes par descente d’image, puis installer les imprimantes et leurs pilotes.</li>
         <li>Raccorder les prises réseau au panneau de brassage, brancher les switches et tester les prises.</li>
         <li>Suivre les demandes et le matériel avec EasyVista.</li>
-        <li>La semaine dernière, déplacer deux postes en les échangeant, refaire le brassage et vérifier leur fonctionnement.</li>
+        <li>Déplacer deux postes en les échangeant, refaire le brassage et vérifier leur fonctionnement.</li>
       </ul>
-      <div class="tags">Centre administratif · Déploiement · Brassage réseau · EasyVista</div>
+      <p><strong>Périmètre :</strong> plus de dix postes de travail, leurs imprimantes et leur raccordement réseau.</p><p><a href="competences.html">Compétences mobilisées : déploiement, brassage réseau et support</a></p><div class="tags">Centre administratif · Déploiement · Brassage réseau · EasyVista</div>
     </article>
     <article class="card">
-      <h3>Renouvellement d’une salle informatique</h3>
+      <h3 id="renouvellement">Renouvellement d’une salle informatique</h3>
       <p>Dans une école, j’ai participé au remplacement de tous les anciens ordinateurs de la salle, qui fonctionnaient sous Windows 10, par de nouveaux postes sous Windows 11.</p>
-      <div class="tags">École · Renouvellement du parc · Windows 10 → Windows 11</div>
+      <p><strong>Mon rôle :</strong> participation au remplacement des postes de la salle et au passage de Windows 10 à Windows 11.</p><p><a href="competences.html">Compétences mobilisées : systèmes Windows et renouvellement du parc</a></p><div class="tags">École · Renouvellement du parc · Windows 10 → Windows 11</div>
     </article>
     <article class="card">
-      <h3>Préparation de 20 téléphones pour les élus</h3>
+      <h3 id="mobilite">Préparation de 20 téléphones pour les élus</h3>
       <p>Pour les dernières élections municipales à Saint-Denis, j’ai préparé environ 20 smartphones Honor destinés aux élus : installation des applications professionnelles, dont Outlook, via Ivanti, puis activation des lignes avec SFR Business. J’ai également préparé quelques ordinateurs portables avec l’image « Agent Saint-Denis ».</p>
       <ul>
         <li>Préparer les appareils avec IVANTI.</li>
@@ -305,7 +310,7 @@ body.zoom-open{overflow:hidden}
         <li>Contrôler le bon fonctionnement des applications et des lignes avant remise.</li>
         <li>Préparer quelques ordinateurs portables avec l’image « Agent Saint-Denis ».</li>
       </ul>
-      <div class="tags">Saint-Denis · Mobilité · IVANTI · Outlook · SFR Business</div>
+      <p><strong>Vérification :</strong> contrôle des applications et des lignes avant remise des appareils.</p><p><a href="competences.html">Compétences mobilisées : préparation des appareils, IVANTI et support</a></p><div class="tags">Saint-Denis · Mobilité · IVANTI · Outlook · SFR Business</div>
     </article>
   </section></main><footer><div class="wrap foot"><span>© 2026 Zyad Hend — BTS SIO SISR</span><a href="index.html">Retour à l’accueil ↑</a></div></footer><script>
 (function(){
