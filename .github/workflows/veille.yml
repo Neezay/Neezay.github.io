@@ -132,7 +132,15 @@ jobs:
                   print('::warning::Flux indisponible: ' + feed + ' (' + type(error).__name__ + ')')
           if not successes and not archive:
               raise RuntimeError('Aucune source disponible : conservation du site deja publie')
-          items = sorted(archive.values(), key=lambda item: read_date(item['published_at']), reverse=True)[:200]
+          candidates = sorted(archive.values(), key=lambda item: (read_date(item['published_at']), '/alerte/' in item['url']), reverse=True)
+          seen_titles = set()
+          items = []
+          for item in candidates:
+              title_key = normal(item['title'])
+              if title_key not in seen_titles:
+                  seen_titles.add(title_key)
+                  items.append(item)
+          items = items[:200]
           if successes:
               previous_success = NOW.isoformat()
           payload = {'generated_at': NOW.isoformat(), 'last_successful_fetch': previous_success,
@@ -143,17 +151,17 @@ jobs:
           (target / 'veille.json').write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding='utf-8')
           esc = html.escape
           if previous_success:
-              stamp = read_date(previous_success).strftime('%d/%m/%Y a %H:%M UTC')
-              rendered = '<p class="tags">Derniere collecte reussie : <time datetime="' + esc(previous_success) + '">' + stamp + '</time> · Mise a jour quotidienne</p>'
+              stamp = read_date(previous_success).strftime('%d/%m/%Y à %H:%M UTC')
+              rendered = '<p class="tags">Dernière collecte réussie : <time datetime="' + esc(previous_success) + '">' + stamp + '</time> · Mise à jour quotidienne</p>'
           else:
               rendered = '<p>La date de la derniere collecte n’est pas disponible.</p>'
           if failures:
               rendered += '<p>Certains flux sont temporairement indisponibles. Les publications deja collectees restent disponibles.</p>'
           for item in items[:10]:
               date = read_date(item['published_at'])
-              rendered += '<article class="card"><p class="tags">CERT-FR / ANSSI · <time datetime="' + esc(item['published_at']) + '">' + date.strftime('%d/%m/%Y') + '</time></p><h3><a href="' + esc(item['url'], quote=True) + '" target="_blank" rel="noopener noreferrer">' + esc(item['title']) + '</a></h3><p>Publication officielle selectionnee automatiquement. Ouvrir la source pour les details et recommandations.</p></article>'
+              rendered += '<article class="card"><p class="tags">CERT-FR / ANSSI · <time datetime="' + esc(item['published_at']) + '">' + date.strftime('%d/%m/%Y') + '</time></p><h3><a href="' + esc(item['url'], quote=True) + '" target="_blank" rel="noopener noreferrer">' + esc(item['title']) + '</a></h3><p>Publication officielle sélectionnée automatiquement. Ouvrir la source pour les détails et recommandations.</p></article>'
           if not items:
-              rendered += '<p>Aucune publication ne correspond aux mots-cles dans les flux disponibles.</p>'
+              rendered += '<p>Aucune publication ne correspond aux mots-clés dans les flux disponibles.</p>'
           page = Path('_site/veille.html')
           source = page.read_text(encoding='utf-8')
           start, end = '<!-- CERTFR:START -->', '<!-- CERTFR:END -->'
