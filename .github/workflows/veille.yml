@@ -98,8 +98,6 @@ jobs:
                   atom = {'a': 'http://www.w3.org/2005/Atom'}
                   if not entries:
                       entries = root.findall('a:entry', atom)
-              if not entries:
-                  raise ValueError('Flux sans publication exploitable')
                   for entry in entries:
                       def field(name):
                           node = entry.find(name)
